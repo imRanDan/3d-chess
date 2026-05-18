@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Chess — Play in 3D</title>
+    <meta
+      name="description"
+      content="Play 3D chess in your browser. Local multiplayer or vs an AI bot. Built with Three.js."
+    />
+    <meta property="og:title" content="3D Chess" />
+    <meta
+      property="og:description"
+      content="Play 3D chess in your browser. Local multiplayer or vs an AI bot."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="canvas"></canvas>
+      <header class="hud">
+        <h1>3D Chess</h1>
+        <p id="status">Choose a mode</p>
+        <button type="button" id="new-game" class="new-game hidden">
+          New game
+        </button>
+      </header>
+      <p class="hint" id="hint">Drag to orbit · Click piece, then square</p>
+
+      <div id="menu" class="menu">
+        <div class="menu-card">
+          <h2 class="menu-title">3D Chess</h2>
+          <p class="menu-sub">Pick how you want to play</p>
+
+          <div id="menu-main" class="menu-panel">
+            <button type="button" class="menu-btn primary" data-goto="friend">
+              Play vs Friend
+              <span>Two players, same screen</span>
+            </button>
+            <button type="button" class="menu-btn" data-goto="bot-setup">
+              Play vs Bot
+              <span>Challenge the computer</span>
+            </button>
+          </div>
+
+          <div id="menu-bot" class="menu-panel hidden">
+            <p class="menu-label">You play as</p>
+            <div class="menu-row">
+              <button type="button" class="menu-chip selected" data-color="w">
+                White
+              </button>
+              <button type="button" class="menu-chip" data-color="b">
+                Black
+              </button>
+            </div>
+
+            <p class="menu-label">Difficulty</p>
+            <div class="menu-row">
+              <button type="button" class="menu-chip selected" data-difficulty="easy">
+                Easy
+              </button>
+              <button type="button" class="menu-chip" data-difficulty="medium">
+                Medium
+              </button>
+              <button type="button" class="menu-chip" data-difficulty="hard">
+                Hard
+              </button>
+            </div>
+
+            <div class="menu-actions">
+              <button type="button" class="menu-btn ghost" data-goto="main">
+                Back
+              </button>
+              <button type="button" class="menu-btn primary" id="start-bot">
+                Start game
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="promotion" class="promotion hidden" aria-hidden="true">
+        <p>Promote pawn to:</p>
+        <div class="promotion-pieces">
+          <button type="button" data-piece="q" title="Queen">♕</button>
+          <button type="button" data-piece="r" title="Rook">♖</button>
+          <button type="button" data-piece="b" title="Bishop">♗</button>
+          <button type="button" data-piece="n" title="Knight">♘</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
